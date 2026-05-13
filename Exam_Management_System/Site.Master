@@ -1,0 +1,99 @@
+<%@ Master Language="VB" AutoEventWireup="false" CodeFile="Site.Master.vb" Inherits="SiteMaster" %>
+
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title><%: Page.Title %> - Exam Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="~/Styles.css" rel="stylesheet" type="text/css" />
+    <asp:ContentPlaceHolder ID="HeadContent" runat="server">
+    </asp:ContentPlaceHolder>
+</head>
+<body>
+    <form runat="server">
+        <nav class="navbar" style="background: var(--primary-color); border: none; padding: 0.75rem 2rem;">
+            <div style="display: flex; align-items: center; gap: 0.75rem; color: white;">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                <span style="font-weight: 700; font-size: 1.125rem;">Online Examination System</span>
+            </div>
+            <div class="nav-links">
+                <asp:LoginView runat="server">
+                    <AnonymousTemplate>
+                        <!-- Navigation links for guest users removed -->
+                    </AnonymousTemplate>
+                    <LoggedInTemplate>
+                        <div style="display: flex; align-items: center; gap: 1.5rem; color: white;">
+                            <div style="position: relative;">
+                                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
+                                <span style="position: absolute; top: -2px; right: -2px; width: 8px; height: 8px; background: #ef4444; border-radius: 50%; border: 2px solid var(--primary-color);"></span>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 0.75rem;">
+                                <div style="width: 32px; height: 32px; background: rgba(255,255,255,0.2); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 600;">
+                                    <%= If(Session("UserName") IsNot Nothing, Session("UserName").ToString().Substring(0, 1).ToUpper(), "U") %>
+                                </div>
+                                <span style="font-size: 0.875rem; font-weight: 500;"><%= Session("UserName") %></span>
+                            </div>
+                        </div>
+                    </LoggedInTemplate>
+                </asp:LoginView>
+            </div>
+        </nav>
+
+        <div class="<%= If(Context.User.Identity.IsAuthenticated, "dashboard-layout", "") %>">
+            <% If Context.User.Identity.IsAuthenticated Then %>
+            <aside class="sidebar">
+                <a href="<%= If(Session("UserRole") IsNot Nothing AndAlso Session("UserRole").ToString().ToLower() = "student", "StudentDashboard.aspx", "TeacherDashboard.aspx") %>" class="sidebar-item active">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+                    Dashboard
+                </a>
+                
+                <% If Session("UserRole") IsNot Nothing AndAlso Session("UserRole").ToString().ToLower() = "student" Then %>
+                    <a href="StudentExams.aspx" class="sidebar-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                        My Exams
+                    </a>
+                <% Else %>
+                    <a href="ManageExams.aspx" class="sidebar-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+                        Exams
+                    </a>
+                    <a href="ManageQuestions.aspx" class="sidebar-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        Question Bank
+                    </a>
+                <% End If %>
+
+                <% If Session("UserRole") IsNot Nothing AndAlso Session("UserRole").ToString().ToLower() = "student" Then %>
+                    <a href="StudentResults.aspx" class="sidebar-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        Results
+                    </a>
+                <% Else %>
+                    <a href="Reports.aspx" class="sidebar-item">
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                        Results
+                    </a>
+                <% End If %>
+                <asp:LinkButton ID="lnkLogoutSidebar" runat="server" OnClick="lnkLogout_Click" CssClass="sidebar-item sidebar-logout">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+                    Logout
+                </asp:LinkButton>
+            </aside>
+            <% End If %>
+
+            <main class="<%= If(Context.User.Identity.IsAuthenticated, "content-area", "container animate-fade-in") %>">
+                <asp:ContentPlaceHolder ID="MainContent" runat="server">
+                </asp:ContentPlaceHolder>
+            </main>
+        </div>
+
+        <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.875rem;">
+            &copy; <%: DateTime.Now.Year %> - Examination Management System
+        </footer>
+    </form>
+</body>
+</html>
