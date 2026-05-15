@@ -6,10 +6,16 @@
 <asp:Content ID="Content2" ContentPlaceHolderID="MainContent" Runat="Server">
     <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
         <h1 style="font-size: 1.5rem; font-weight: 700;">Teacher Dashboard</h1>
-        <a href="CreateExam.aspx" class="btn btn-primary" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem;">
-            <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
-            Create New Exam
-        </a>
+        <div style="display: flex; gap: 1rem;">
+            <a href="QuestionBank.aspx" class="btn" style="background: white; border: 1px solid #e5e7eb; display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem; color: var(--text-main);">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h7"/></svg>
+                Question Bank
+            </a>
+            <a href="CreateExam.aspx" class="btn btn-primary" style="display: flex; align-items: center; gap: 0.5rem; padding: 0.625rem 1.25rem;">
+                <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 4v16m8-8H4"/></svg>
+                Create New Exam
+            </a>
+        </div>
     </div>
 
     <div class="card" style="padding: 2rem; border: none; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">

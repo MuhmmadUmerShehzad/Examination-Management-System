@@ -27,18 +27,18 @@
                 <ItemTemplate>
                     <div class="card question-card">
                         <div class="marks-badge"><%# Eval("marks") %> Marks</div>
-                        <h4 style="margin-bottom: 1rem; padding-right: 4rem;">Q: <%# Eval("question_text") %></h4>
+                        <h4 style="margin-bottom: 1rem; padding-right: 4rem;">Q: <%# HttpUtility.HtmlEncode(Eval("question_text")) %></h4>
                         <div class="option-item <%# If(Eval("correct_option").ToString() = "a", "correct-option", "") %>">
-                            <span>A)</span> <%# Eval("option_a") %>
+                            <span>A)</span> <%# HttpUtility.HtmlEncode(Eval("option_a")) %>
                         </div>
                         <div class="option-item <%# If(Eval("correct_option").ToString() = "b", "correct-option", "") %>">
-                            <span>B)</span> <%# Eval("option_b") %>
+                            <span>B)</span> <%# HttpUtility.HtmlEncode(Eval("option_b")) %>
                         </div>
                         <div class="option-item <%# If(Eval("correct_option").ToString() = "c", "correct-option", "") %>">
-                            <span>C)</span> <%# Eval("option_c") %>
+                            <span>C)</span> <%# HttpUtility.HtmlEncode(Eval("option_c")) %>
                         </div>
                         <div class="option-item <%# If(Eval("correct_option").ToString() = "d", "correct-option", "") %>">
-                            <span>D)</span> <%# Eval("option_d") %>
+                            <span>D)</span> <%# HttpUtility.HtmlEncode(Eval("option_d")) %>
                         </div>
                         <div style="margin-top: 1.5rem; display: flex; gap: 0.5rem; border-top: 1px solid #f1f5f9; pt: 1rem;">
                             <asp:LinkButton runat="server" CommandName="Delete" CommandArgument='<%# Eval("question_id") %>' OnClientClick="return confirm('Delete this question?')" style="color: #ef4444; font-size: 0.75rem; text-decoration: none; font-weight: 600;">Delete Question</asp:LinkButton>

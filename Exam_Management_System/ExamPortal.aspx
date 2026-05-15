@@ -185,10 +185,18 @@
                 const item = document.createElement('div');
                 item.className = 'option-item' + (answers[q.id] === opt ? ' selected' : '');
                 item.onclick = () => selectOption(q.id, opt);
-                item.innerHTML = `
-                    <div class="option-circle">${opt.toUpperCase()}</div>
-                    <span>${q['option_' + opt]}</span>
-                `;
+                
+                // Safety: Create circle element
+                const circle = document.createElement('div');
+                circle.className = 'option-circle';
+                circle.innerText = opt.toUpperCase();
+                
+                // Safety: Create text element for the option content
+                const textSpan = document.createElement('span');
+                textSpan.innerText = q['option_' + opt];
+                
+                item.appendChild(circle);
+                item.appendChild(textSpan);
                 container.appendChild(item);
             });
 
