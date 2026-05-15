@@ -29,16 +29,15 @@ Partial Class StudentExams
         Try
             Dim studentId As Integer = Convert.ToInt32(Session("UserId"))
 
-            ' Query explanation:
-            ' We select exams that have started and not yet ended (Current time is between start and end)
-            ' AND we exclude any exam that this student has already submitted an attempt for
+            ' Fixed query to show both Active and Upcoming exams from JOINED courses
             Dim query As String = "SELECT e.*, c.course_code, " &
                                  "(SELECT COUNT(*) FROM Questions q WHERE q.exam_id = e.exam_id) as total_questions " &
                                  "FROM Exams e " &
                                  "JOIN Courses c ON e.course_id = c.course_id " &
-                                 "WHERE e.start_time <= GETDATE() AND e.end_time >= GETDATE() " &
+                                 "JOIN CourseEnrollments ce ON c.course_id = ce.course_id " &
+                                 "WHERE ce.student_id = @StudentId AND ce.status = 'joined' AND e.end_time >= GETDATE() " &
                                  "AND e.exam_id NOT IN (SELECT exam_id FROM ExamAttempts WHERE student_id = @StudentId AND status = 'submitted') " &
-                                 "ORDER BY e.end_time ASC"
+                                 "ORDER BY e.start_time ASC"
 
             Dim parameters As SqlParameter() = {New SqlParameter("@StudentId", studentId)}
             Dim dt As DataTable = DBHelper.ExecuteQuery(query, parameters)

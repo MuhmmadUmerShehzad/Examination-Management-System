@@ -12,6 +12,28 @@
         </a>
     </div>
 
+    <!-- Invitations Section -->
+    <asp:Panel ID="pnlInvitations" runat="server" Visible="false" style="margin-bottom: 2rem;">
+        <div style="background: #fffbeb; border-left: 4px solid #f59e0b; padding: 1.5rem; border-radius: 8px; box-shadow: 0 1px 3px rgba(0,0,0,0.1);">
+            <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem;">
+                <svg width="24" height="24" style="color: #f59e0b;" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+                <h3 style="font-size: 1.125rem; font-weight: 700; color: #92400e;">New Course Invitations</h3>
+            </div>
+            <asp:Repeater ID="rptInvitations" runat="server" OnItemCommand="rptInvitations_ItemCommand">
+                <ItemTemplate>
+                    <div style="display: flex; justify-content: space-between; align-items: center; background: white; padding: 1rem; border-radius: 8px; margin-bottom: 0.5rem; border: 1px solid #fef3c7;">
+                        <div>
+                            <span style="font-weight: 700; color: var(--primary-color);"><%# Eval("course_code") %></span>: 
+                            <span style="font-weight: 500;"><%# Eval("course_name") %></span>
+                            <div style="font-size: 0.75rem; color: var(--text-muted);">Teacher: <%# Eval("teacher_name") %></div>
+                        </div>
+                        <asp:Button ID="btnJoin" runat="server" Text="Join Subject" CommandName="Join" CommandArgument='<%# Eval("enrollment_id") %>' CssClass="btn btn-success" style="font-size: 0.75rem; padding: 0.4rem 1rem;" />
+                    </div>
+                </ItemTemplate>
+            </asp:Repeater>
+        </div>
+    </asp:Panel>
+
     <!-- Upcoming Exams Section -->
     <div class="card" style="padding: 2rem; border: none; box-shadow: 0 1px 3px rgba(0,0,0,0.1); margin-bottom: 2rem;">
         <h3 style="margin-bottom: 1.5rem; font-size: 1.125rem; font-weight: 600;">Upcoming Exams</h3>
@@ -34,9 +56,9 @@
                             <td><%# Convert.ToDateTime(Eval("start_time")).ToString("MMM dd, yyyy") %></td>
                             <td><%# Eval("duration_minutes") %> min</td>
                             <td>
-                                <a href='<%# "ExamPortal.aspx?exam_id=" & Eval("exam_id") %>' class="btn btn-success" style="padding: 0.5rem 1.25rem; font-size: 0.8125rem; border-radius: 6px;">
-                                    Start Exam
-                                </a>
+                                <%# If(Convert.ToDateTime(Eval("start_time")) <= DateTime.Now, 
+                                    "<a href='ExamPortal.aspx?exam_id=" & Eval("exam_id") & "' class='btn btn-success' style='padding: 0.5rem 1.25rem; font-size: 0.8125rem; border-radius: 6px;'>Start Exam</a>", 
+                                    "<span class='status-badge status-upcoming' style='font-size: 0.75rem;'>Scheduled</span>") %>
                             </td>
                         </tr>
                     </ItemTemplate>

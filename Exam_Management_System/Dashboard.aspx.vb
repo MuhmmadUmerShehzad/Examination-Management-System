@@ -12,6 +12,8 @@ Partial Class Dashboard
             Dim role As String = Session("UserRole").ToString().ToLower()
             If role = "student" Then
                 Response.Redirect("StudentDashboard.aspx")
+            ElseIf role = "admin" Then
+                Response.Redirect("AdminDashboard.aspx")
             Else
                 Response.Redirect("TeacherDashboard.aspx")
             End If

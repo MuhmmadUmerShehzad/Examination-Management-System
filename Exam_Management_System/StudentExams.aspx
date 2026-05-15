@@ -61,8 +61,9 @@
                         <span style="background: #eef2ff; color: var(--primary-color); padding: 0.25rem 0.75rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700;">
                             <%# Eval("course_code") %>
                         </span>
-                        <span style="color: var(--success); font-weight: 700; font-size: 0.75rem;">
-                            ● Active
+                        <span style='<%# "font-weight: 700; font-size: 0.75rem; color: " & If(Convert.ToDateTime(Eval("start_time")) <= DateTime.Now, "var(--success);", "#f59e0b;") %>'>
+                            <span style='<%# "display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; background: " & If(Convert.ToDateTime(Eval("start_time")) <= DateTime.Now, "var(--success);", "#f59e0b;") %>'></span>
+                            <%# If(Convert.ToDateTime(Eval("start_time")) <= DateTime.Now, "Active", "Upcoming") %>
                         </span>
                     </div>
                     
@@ -90,9 +91,12 @@
                 </div>
 
                 <div style="margin-top: auto; pt: 1rem;">
-                    <a href='<%# "ExamPortal.aspx?exam_id=" & Eval("exam_id") %>' class="btn btn-primary" style="width: 100%; text-align: center; padding: 0.75rem;">
-                        Enter Exam Portal
-                    </a>
+                    <asp:HyperLink ID="lnkEnter" runat="server" 
+                        NavigateUrl='<%# "ExamPortal.aspx?exam_id=" & Eval("exam_id") %>' 
+                        CssClass='<%# If(Convert.ToDateTime(Eval("start_time")) <= DateTime.Now, "btn btn-primary", "btn btn-secondary disabled") %>' 
+                        style='<%# "width: 100%; text-align: center; padding: 0.75rem;" & If(Convert.ToDateTime(Eval("start_time")) > DateTime.Now, "pointer-events: none; opacity: 0.5;", "") %>'>
+                        <%# If(Convert.ToDateTime(Eval("start_time")) <= DateTime.Now, "Enter Exam Portal", "Not Yet Started") %>
+                    </asp:HyperLink>
                 </div>
             </div>
         </ItemTemplate>
