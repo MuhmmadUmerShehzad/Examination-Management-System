@@ -14,7 +14,17 @@ Partial Class Login
 
     Protected Sub Page_Load(sender As Object, e As EventArgs) Handles Me.Load
         If User.Identity.IsAuthenticated Then
-            Response.Redirect("Dashboard.aspx")
+            ' Redirect based on role
+            If Session("UserRole") IsNot Nothing Then
+                Dim roleLower As String = Session("UserRole").ToString().ToLower()
+                If roleLower = "admin" Then
+                    Response.Redirect("AdminDashboard.aspx")
+                ElseIf roleLower = "teacher" Then
+                    Response.Redirect("TeacherDashboard.aspx")
+                Else
+                    Response.Redirect("StudentDashboard.aspx")
+                End If
+            End If
         End If
     End Sub
 
@@ -45,9 +55,11 @@ Partial Class Login
                 Session("UserName") = row("name")
                 Session("UserRole") = actualRole
                 
-                ' Navigation logic: Redirect based on role
+                ' Navigation logic: Redirect directly to the correct dashboard
                 Dim roleLower As String = actualRole.ToLower()
-                If roleLower = "admin" OrElse roleLower = "teacher" Then
+                If roleLower = "admin" Then
+                    Response.Redirect("AdminDashboard.aspx")
+                ElseIf roleLower = "teacher" Then
                     Response.Redirect("TeacherDashboard.aspx")
                 Else
                     Response.Redirect("StudentDashboard.aspx")

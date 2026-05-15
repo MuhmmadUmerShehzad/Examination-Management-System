@@ -35,7 +35,7 @@ Partial Class ExamPortal
             New SqlParameter("@ExamId", examId)
         }
         If Convert.ToInt32(DBHelper.ExecuteScalar(checkQuery, checkParams)) > 0 Then
-            Response.Redirect("Dashboard.aspx")
+            Response.Redirect("StudentDashboard.aspx")
             Return
         End If
 
@@ -74,7 +74,7 @@ Partial Class ExamPortal
 
             ScriptManager.RegisterStartupScript(Me, Me.GetType(), "init", "initExam(" & qJson & ", " & timeLeft & ");", True)
         Else
-            Response.Redirect("Dashboard.aspx")
+            Response.Redirect("StudentDashboard.aspx")
         End If
     End Sub
 

@@ -15,7 +15,7 @@ Partial Class Result
         End If
 
         If String.IsNullOrEmpty(Request.QueryString("attempt_id")) Then
-            Response.Redirect("Dashboard.aspx")
+            Response.Redirect("Login.aspx")
         End If
 
         Dim attemptId As Integer = Convert.ToInt32(Request.QueryString("attempt_id"))

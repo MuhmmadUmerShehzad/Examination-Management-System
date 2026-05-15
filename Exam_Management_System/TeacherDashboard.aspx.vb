@@ -14,8 +14,8 @@ Partial Class TeacherDashboard
             Response.Redirect("Login.aspx")
         End If
 
-        If Session("UserRole") Is Nothing OrElse Session("UserRole").ToString() <> "teacher" Then
-            Response.Redirect("Dashboard.aspx")
+        If Session("UserRole") Is Nothing OrElse Session("UserRole").ToString().ToLower() <> "teacher" Then
+            Response.Redirect("Login.aspx")
         End If
 
         If Not IsPostBack Then

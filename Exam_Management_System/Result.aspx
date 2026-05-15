@@ -48,7 +48,7 @@
         </div>
 
         <div style="margin-top: 3rem;">
-            <asp:HyperLink runat="server" NavigateUrl="Dashboard.aspx" CssClass="btn btn-primary" style="width:100%; padding: 1rem;">Back to Dashboard</asp:HyperLink>
+            <asp:HyperLink runat="server" NavigateUrl="StudentDashboard.aspx" CssClass="btn btn-primary" style="width:100%; padding: 1rem;">Back to Dashboard</asp:HyperLink>
         </div>
     </div>
 </asp:Content>

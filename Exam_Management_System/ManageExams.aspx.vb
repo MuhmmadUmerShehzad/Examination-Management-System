@@ -15,7 +15,7 @@ Partial Class ManageExams
         End If
 
         If Session("UserRole") Is Nothing OrElse (Session("UserRole").ToString() <> "teacher" AndAlso Session("UserRole").ToString() <> "admin") Then
-            Response.Redirect("Dashboard.aspx")
+            Response.Redirect("Login.aspx")
         End If
 
         If Not IsPostBack Then

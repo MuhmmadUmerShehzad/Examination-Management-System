@@ -43,8 +43,8 @@
             </div>
         </nav>
 
-        <div class="<%= If(Context.User.Identity.IsAuthenticated, "dashboard-layout", "") %>">
-            <% If Context.User.Identity.IsAuthenticated Then %>
+        <div class="<%= If(Context.User.Identity.IsAuthenticated AndAlso Not Request.Url.AbsolutePath.Contains("Login.aspx") AndAlso Not Request.Url.AbsolutePath.Contains("Register.aspx"), "dashboard-layout", "") %>">
+            <% If Context.User.Identity.IsAuthenticated AndAlso Not Request.Url.AbsolutePath.Contains("Login.aspx") AndAlso Not Request.Url.AbsolutePath.Contains("Register.aspx") Then %>
             <aside class="sidebar">
                 <a href="<%= If(Session("UserRole") IsNot Nothing, 
                                 If(Session("UserRole").ToString().ToLower() = "student", "StudentDashboard.aspx", 
@@ -101,7 +101,7 @@
             </aside>
             <% End If %>
 
-            <main class="<%= If(Context.User.Identity.IsAuthenticated, "content-area", "container animate-fade-in") %>">
+            <main class="<%= If(Context.User.Identity.IsAuthenticated AndAlso Not Request.Url.AbsolutePath.Contains("Login.aspx") AndAlso Not Request.Url.AbsolutePath.Contains("Register.aspx"), "content-area", "container animate-fade-in") %>">
                 <asp:ContentPlaceHolder ID="MainContent" runat="server">
                 </asp:ContentPlaceHolder>
             </main>
